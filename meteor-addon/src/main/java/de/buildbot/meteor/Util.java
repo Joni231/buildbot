@@ -242,11 +242,8 @@ final class Util {
 
 	/** Wie viele Items einer Sorte stecken in diesem Shulker? */
 	static int shulkerCount(ItemStack shulker, net.minecraft.world.item.Item item) {
-		var c = shulker.get(DataComponents.CONTAINER);
-		if (c == null) return 0;
 		int n = 0;
-		for (var tpl : c.nonEmptyItems()) { // in 26.3: Vorlagen statt fertiger Stapel
-			ItemStack st = tpl.create();
+		for (ItemStack st : V.containerItems(shulker)) {
 			if (st.is(item)) n += st.getCount();
 		}
 		return n;
