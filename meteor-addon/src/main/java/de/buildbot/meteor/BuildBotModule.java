@@ -22,7 +22,7 @@ public class BuildBotModule extends Module {
 
 	@Override
 	public void onDeactivate() {
-		if (Builder.INSTANCE.isActive()) Builder.INSTANCE.stop("Gestoppt – du hast wieder die Kontrolle. Über das Meteor-Modul → "Bauen starten" geht es weiter.");
+		if (Builder.INSTANCE.isActive()) Builder.INSTANCE.stop("Gestoppt – du hast wieder die Kontrolle. Über das Meteor-Modul → \"Bauen starten\" geht es weiter.");
 	}
 
 	/** Jeden Tick: Modul aus, wenn weder der Bot laeuft noch sein Menue offen ist. */
