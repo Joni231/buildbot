@@ -6,9 +6,9 @@ import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.world.item.Items;
 
-/** Meteor-Addon: der Bot als Modul "build-bot" in der Kategorie "Bots". */
+/** Meteor-Addon: der Bot als Modul "build-bot" in der Kategorie "Bau-Bot". */
 public class Addon extends MeteorAddon {
-	public static final Category CATEGORY = new Category("Bots", Items.BRICKS::getDefaultInstance);
+	public static final Category CATEGORY = new Category("Bau-Bot", Items.BRICKS::getDefaultInstance);
 	public static BuildBotModule MODULE;
 
 	@Override
