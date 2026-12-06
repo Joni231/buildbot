@@ -1,7 +1,7 @@
 {
 	"required": true,
 	"package": "de.buildbot.meteor.mixin",
-	"compatibilityLevel": "JAVA_25",
+	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"MinecraftMixin"
 	],
