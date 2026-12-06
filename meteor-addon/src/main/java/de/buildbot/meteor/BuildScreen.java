@@ -1,6 +1,5 @@
 package de.buildbot.meteor;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -13,7 +12,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /** Schematic wählen, platzieren, drehen, spiegeln, verschieben, Material ansehen, Bauen starten. */
-public class BuildScreen extends Screen {
+public class BuildScreen extends VScreen {
 	private final List<String> files = new ArrayList<>();
 	private int page;
 
@@ -117,7 +116,7 @@ public class BuildScreen extends Screen {
 			this.addRenderableWidget(mv);
 		}
 		ry += 24;
-		Button mat = Button.builder(Component.literal("Materialliste"), b -> this.minecraft.gui.setScreen(new MaterialScreen(this)))
+		Button mat = Button.builder(Component.literal("Materialliste"), b -> V.setScreen(new MaterialScreen(this)))
 			.pos(rx, ry).size(98, 20).build();
 		mat.active = placed;
 		this.addRenderableWidget(mat);
@@ -141,8 +140,7 @@ public class BuildScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	protected void draw(Gfx graphics, int mouseX, int mouseY, float delta) {
 		BuildConfig c = BuildConfig.C;
 		int cx = this.width / 2;
 		graphics.centeredText(this.font, "Bau-Bot", cx, 8, 0xFFFFFFFF);

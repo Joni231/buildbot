@@ -17,7 +17,7 @@ public class BuildBotModule extends Module {
 	@Override
 	public void onActivate() {
 		grace = 5;
-		if (mc.player != null && !Builder.INSTANCE.isActive() && mc.gui.screen() == null) mc.gui.setScreen(new BuildScreen());
+		if (mc.player != null && !Builder.INSTANCE.isActive() && V.screen() == null) V.setScreen(new BuildScreen());
 	}
 
 	@Override
@@ -33,7 +33,7 @@ public class BuildBotModule extends Module {
 			return;
 		}
 		if (Builder.INSTANCE.isActive()) return;
-		Screen s = mc.gui.screen();
+		Screen s = V.screen();
 		if (s instanceof BuildScreen || s instanceof MaterialScreen) return;
 		toggle();
 	}

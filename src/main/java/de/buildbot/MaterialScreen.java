@@ -1,6 +1,5 @@
 package de.buildbot;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -17,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Was wird gebraucht, was ist im Inventar (inkl. Shulker)? Kisten werden beim Start geprüft. */
-public class MaterialScreen extends Screen {
+public class MaterialScreen extends VScreen {
 	private final Screen parent;
 	private final List<Map.Entry<Item, Integer>> rows = new ArrayList<>();
 	private int page;
@@ -74,8 +73,7 @@ public class MaterialScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	protected void draw(Gfx graphics, int mouseX, int mouseY, float delta) {
 		int cx = this.width / 2;
 		graphics.centeredText(this.font, "Materialliste (gesamt)  –  Kisten werden beim Start geprüft", cx, 10, 0xFFFFFFFF);
 		graphics.text(this.font, "Block", cx - 180, 28, 0xFFAAAAAA);
@@ -97,7 +95,7 @@ public class MaterialScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		this.minecraft.gui.setScreen(parent);
+		V.setScreen(parent);
 	}
 
 	@Override

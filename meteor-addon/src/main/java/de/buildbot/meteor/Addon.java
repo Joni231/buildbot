@@ -8,7 +8,7 @@ import net.minecraft.world.item.Items;
 
 /** Meteor-Addon: der Bot als Modul "build-bot" in der Kategorie "Bau-Bot". */
 public class Addon extends MeteorAddon {
-	public static final Category CATEGORY = new Category("Bau-Bot", Items.BRICKS::getDefaultInstance);
+	public static final Category CATEGORY = VMeteor.category("Bau-Bot", Items.BRICKS);
 	public static BuildBotModule MODULE;
 
 	@Override

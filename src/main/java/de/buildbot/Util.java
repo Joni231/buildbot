@@ -13,7 +13,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -343,9 +342,9 @@ final class Util {
 		return p != null && mc().gameMode != null && p.containerMenu == p.inventoryMenu && p.containerMenu.getCarried().isEmpty();
 	}
 
-	static void click(int menuSlot, int button, ContainerInput type) {
+	static void click(int menuSlot, int button, InvClick type) {
 		Minecraft m = mc();
-		m.gameMode.handleContainerInput(m.player.inventoryMenu.containerId, menuSlot, button, type, m.player);
+		V.click(m.player.inventoryMenu.containerId, menuSlot, button, type, m.player);
 	}
 
 	static void select(int slot) {
@@ -371,7 +370,7 @@ final class Util {
 				break;
 			}
 		}
-		click(m, target, ContainerInput.SWAP);
+		click(m, target, InvClick.SWAP);
 		return target;
 	}
 }

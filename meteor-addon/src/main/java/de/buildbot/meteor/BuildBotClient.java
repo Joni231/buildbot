@@ -1,7 +1,6 @@
 package de.buildbot.meteor;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,8 +20,8 @@ public class BuildBotClient {
 		} catch (Exception ignored) {
 		}
 		ClientTickEvents.END_CLIENT_TICK.register(BuildBotClient::onEndTick);
-		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
-			(graphics, deltaTracker) -> Builder.INSTANCE.drawHud(graphics));
+		V.hud(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
+			graphics -> Builder.INSTANCE.drawHud(graphics));
 	}
 
 	private static void onEndTick(Minecraft mc) {

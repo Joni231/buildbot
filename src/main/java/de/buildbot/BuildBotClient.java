@@ -2,14 +2,11 @@ package de.buildbot;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.sdl.SDLScancode;
 
 import java.nio.file.Files;
 
@@ -27,18 +24,18 @@ public class BuildBotClient implements ClientModInitializer {
 		} catch (Exception ignored) {
 		}
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
-		key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.buildbot.menu", SDLScancode.SDL_SCANCODE_B, category));
+		key = V.key("key.buildbot.menu", 'B', category);
 		ClientTickEvents.END_CLIENT_TICK.register(BuildBotClient::onEndTick);
-		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
-			(graphics, deltaTracker) -> Builder.INSTANCE.drawHud(graphics));
+		V.hud(Identifier.fromNamespaceAndPath(MOD_ID, "status"),
+			graphics -> Builder.INSTANCE.drawHud(graphics));
 	}
 
 	private static void onEndTick(Minecraft mc) {
 		while (key.consumeClick()) {
 			if (Builder.INSTANCE.isActive()) {
 				Builder.INSTANCE.stop("Gestoppt – du hast wieder die Kontrolle. Mit B → \"Bauen starten\" geht es weiter.");
-			} else if (mc.player != null && mc.gui.screen() == null) {
-				mc.gui.setScreen(new BuildScreen());
+			} else if (mc.player != null && V.screen() == null) {
+				V.setScreen(new BuildScreen());
 			}
 		}
 		Builder.INSTANCE.tick(mc);

@@ -1,14 +1,12 @@
 package de.buildbot.meteor;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -17,7 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -268,7 +265,7 @@ public final class Builder {
 			return;
 		}
 		boolean ourMenu = sub != null && sub.usesMenu() && p.containerMenu != p.inventoryMenu;
-		if (mc.gui.screen() != null && !ourMenu) {
+		if (V.screen() != null && !ourMenu) {
 			ctl.releaseAll(mc);
 			if (mc.gameMode.isDestroying()) mc.gameMode.stopDestroyBlock();
 			status = "Pause (Menü offen)";
@@ -615,7 +612,7 @@ public final class Builder {
 		if (Util.angle(p.getYRot(), p.getXRot(), r[0], r[1]) > 10f) return;
 		if (!mc.gameMode.isDestroying()) mc.gameMode.startDestroyBlock(pos, h.side());
 		mc.gameMode.continueDestroyBlock(pos, h.side());
-		p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getAttackAnimation(), false);
+		V.swingAttack(p);
 	}
 
 	/** Schnellstes Werkzeug mit genug Haltbarkeit, sonst mit der Hand (nie ein Werkzeug kaputt machen). */
@@ -823,7 +820,7 @@ public final class Builder {
 		}
 		if (++j.settled < 2) return; // Blickrichtung erst beim Server ankommen lassen
 		InteractionResult res = mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, new BlockHitResult(j.hit, j.face, j.clicked, false));
-		if (res instanceof InteractionResult.Success) p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getInteractAnimation(), false);
+		if (res instanceof InteractionResult.Success) V.swingUse(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
 		j.after = 0;
 	}
 
@@ -882,7 +879,7 @@ public final class Builder {
 			sub = new ChestSub("Unnötiges einlagern", best, ChestMode.DUMP, null);
 			return true;
 		}
-		if (Util.usable()) Util.click(Util.menuSlot(nextJunk(p)), 1, ContainerInput.THROW);
+		if (Util.usable()) Util.click(Util.menuSlot(nextJunk(p)), 1, InvClick.THROW);
 		return true;
 	}
 
@@ -1111,7 +1108,7 @@ public final class Builder {
 					if (target == null) return closeAnd(p, false);
 					lastSlot = target.index;
 					lastCount = target.getItem().getCount();
-					mc.gameMode.handleContainerInput(menu.containerId, target.index, 0, ContainerInput.QUICK_MOVE, p);
+					V.click(menu.containerId, target.index, 0, InvClick.QUICK_MOVE, p);
 				}
 			}
 			return false;
@@ -1199,7 +1196,7 @@ public final class Builder {
 					if (Util.angle(p.getYRot(), p.getXRot(), r[0], r[1]) > 2f) return false;
 					if (++wait < 2) return false;
 					mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, new BlockHitResult(hit, Direction.UP, below, false));
-					p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getInteractAnimation(), false);
+					V.swingUse(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
 					stage = 1;
 					wait = 0;
 				}
@@ -1255,7 +1252,7 @@ public final class Builder {
 					}
 					lastSlot = target.index;
 					lastCount = target.getItem().getCount();
-					mc.gameMode.handleContainerInput(menu.containerId, target.index, 0, ContainerInput.QUICK_MOVE, p);
+					V.click(menu.containerId, target.index, 0, InvClick.QUICK_MOVE, p);
 				}
 				case 4 -> { // wieder abbauen
 					if (!(Util.state(spot).getBlock() instanceof ShulkerBoxBlock)) {
@@ -1332,7 +1329,7 @@ public final class Builder {
 					Direction.UP, target.below(), false);
 				InteractionResult res = mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, hit);
 				if (res instanceof InteractionResult.Success) {
-					p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getInteractAnimation(), false);
+					V.swingUse(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
 					temp.add(target.immutable());
 					saveTemp();
 					placed++;
@@ -1385,7 +1382,7 @@ public final class Builder {
 			if (Util.angle(p.getYRot(), p.getXRot(), r[0], r[1]) > 2f) return false;
 			if (++settled < 2) return false;
 			InteractionResult res = mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, new BlockHitResult(hit, face, clicked, false));
-			if (res instanceof InteractionResult.Success) p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getInteractAnimation(), false);
+			if (res instanceof InteractionResult.Success) V.swingUse(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
 			settled = -2;
 			return false;
 		}
@@ -1421,8 +1418,8 @@ public final class Builder {
 		float charge = p.getAttackStrengthScale(0f);
 		if (best <= 2.9 && charge >= 0.98f && Util.lookHits(p, mob, 2.95)) {
 			mc.gameMode.attack(p, mob);
-			p.swing(InteractionHand.MAIN_HAND, p.getMainHandItem().getAttackAnimation(), false);
-			p.connection.send(ServerboundPunchPacket.INSTANCE);
+			V.swingAttack(p);
+			V.punch(p);
 			return true;
 		}
 		ctl.use = p.getOffhandItem().is(Items.SHIELD) && charge < 0.9f && best < 4.0;
@@ -1499,7 +1496,7 @@ public final class Builder {
 		return pos.relative(type == ChestType.LEFT ? f.getClockWise() : f.getCounterClockWise());
 	}
 
-	public void drawHud(GuiGraphicsExtractor g) {
+	public void drawHud(Gfx g) {
 		if (!active) return;
 		Minecraft mc = Util.mc();
 		if (mc.player == null) return;
@@ -1511,6 +1508,6 @@ public final class Builder {
 
 	void msg(String s) {
 		LocalPlayer p = Util.mc().player;
-		if (p != null) p.sendSystemMessage(Component.literal("§a[Bau-Bot]§r " + s));
+		if (p != null) V.chat(Component.literal("§a[Bau-Bot]§r " + s));
 	}
 }
