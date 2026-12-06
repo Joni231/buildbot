@@ -1,0 +1,27 @@
+Bau-Bot 3.0.0 fuer Minecraft 26.3 (Fabric) - Anleitung
+======================================================
+
+BAUEN (wie bei den anderen Bots)
+1. Diese ZIP nach C:\Users\Lenovo entpacken -> Ordner C:\Users\Lenovo\buildbot
+2. Im Ordner buildbot oben in die Adresszeile "cmd" tippen, Enter.
+3. Eingeben:  gradlew.bat build
+4. Fertige Mod: C:\Users\Lenovo\buildbot\build\libs\buildbot-3.0.0.jar
+5. In Lunar (26.3, Fabric) in den Mods-Tab ziehen.
+
+SCHEMATICS
+- .litematic-Dateien in den Ordner "schematics" im Spielordner legen.
+  Der genaue Pfad steht im Bau-Bot-Fenster, solange der Ordner leer ist.
+
+BENUTZEN
+1. Taste B -> links die Schematic anklicken.
+2. Auf die gewuenschte Ecke stellen -> "Hier platzieren".
+   Der Umriss wird mit Partikeln angezeigt, die gruene Markierung ist die Startecke.
+3. Mit "Drehen", "Spiegeln" und X/Y/Z -/+ ausrichten.
+4. "Materialliste": was gebraucht wird und was du im Inventar/in Shulkern hast.
+5. Material in Kisten neben die Baustelle stellen (bis 12 Bloecke Abstand)
+   oder Shulker ins Inventar packen.
+6. "Bauen starten". Nochmal B = Stopp. Mit "Bauen starten" geht es spaeter weiter.
+
+MITNEHMEN
+- Spitzhacke, Axt, Schaufel (fuers Freiraeumen), Schwert, Schild, Essen.
+- ca. 1-2 Stacks Erde oder Cobblestone fuer Geruest und Hilfsbloecke.

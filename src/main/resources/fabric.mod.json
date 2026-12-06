@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "buildbot",
+	"version": "${version}",
+	"name": "Bau-Bot",
+	"description": "Baut .litematic-Schematics Layer fuer Layer nach. Taste B.",
+	"authors": ["Joni231"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.buildbot.BuildBotClient"]
+	},
+	"mixins": ["buildbot.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

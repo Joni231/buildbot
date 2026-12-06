@@ -1,0 +1,17 @@
+Bau-Bot - Versionen
+===================
+Schema:  A.B.C
+  A = Art des Bots (3 = Bauen)
+  B = neue Funktionen
+  C = nur Fehlerkorrekturen
+
+3.0.0
+- Erste Version: .litematic laden, platzieren, drehen, spiegeln, verschieben,
+  Umriss-Vorschau mit Partikeln, Materialliste.
+- Ablauf: Kisten pruefen -> Bauplatz von oben nach unten freiraeumen -> Layer fuer
+  Layer von unten nach oben bauen -> Hilfsbloecke entfernen -> nachpruefen.
+- Richtige Ausrichtung (Treppen, Stufen, Staemme, Tueren, Oefen ...) wird vor dem
+  Setzen berechnet. Doppelte Stufen, Wandfackeln/-schilder werden beachtet.
+- Material aus Kisten und Shulkern (Shulker wird kurz hingestellt und wieder abgebaut).
+- Geruest (hochbauen) und Hilfsbloecke fuer schwebende Bloecke, am Ende entfernt.
+- Wie die anderen Bots: sparsam essen, Mobs abwehren, Werkzeuge nie unter 30 Haltbarkeit.
