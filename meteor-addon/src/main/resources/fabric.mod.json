@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "buildbot-meteor",
+	"version": "${version}",
+	"name": "Bau-Bot (Meteor-Addon)",
+	"description": "Baut .litematic-Schematics nach. Einschalten: Menue oeffnen. Ausschalten: Bot stoppt.",
+	"authors": [
+		"Joni231"
+	],
+	"contact": {
+		"sources": "https://github.com/Joni231/buildbot"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"meteor": [
+			"de.buildbot.meteor.Addon"
+		]
+	},
+	"mixins": [
+		"buildbot-meteor.mixins.json"
+	],
+	"custom": {
+		"meteor-client:color": "230,170,60"
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"meteor-client": "*"
+	},
+	"breaks": {
+		"buildbot": "*"
+	}
+}

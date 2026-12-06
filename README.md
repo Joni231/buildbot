@@ -6,9 +6,18 @@ Baut .litematic-Schematics im Überlebensmodus Layer für Layer nach. **Taste B:
 
 ## ⬇️ Download
 
+**[Alle Downloads (Mod + Meteor-Addon)](https://github.com/Joni231/buildbot/releases/latest)**
+
+Direkt die normale Mod:
 **[buildbot-3.0.0.jar herunterladen](https://github.com/Joni231/buildbot/raw/main/download/buildbot-3.0.0.jar)**
 
 (Die Datei liegt im Ordner [`download/`](download/).)
+
+## Meteor-Addon
+
+Du nutzt **[Meteor Client](https://meteorclient.com)**? Dann nimm statt der normalen Mod die **Meteor-Addon-Version** (`buildbot-meteor-….jar`, gleicher Download-Link oben unter „Releases“). Im Meteor-Menü findest du sie in der Kategorie **„Bots“** als Modul **`build-bot`**. Einschalten öffnet das Bau-Menü. Ausschalten = Bot stoppt.
+
+Für das Addon brauchst du Meteor Client für 26.3 und die Fabric API im Mods-Ordner. Nicht zusammen mit der normalen Mod benutzen.
 
 ## Installieren
 
