@@ -25,6 +25,7 @@ public class BuildBotClient {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		Builder.INSTANCE.tick(mc);
 		if (Addon.MODULE != null) Addon.MODULE.sync();
 		if (++ticks % 10 == 0) preview(mc);

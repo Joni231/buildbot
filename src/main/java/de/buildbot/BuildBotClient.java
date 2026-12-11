@@ -31,6 +31,7 @@ public class BuildBotClient implements ClientModInitializer {
 	}
 
 	private static void onEndTick(Minecraft mc) {
+		Updater.tick();
 		while (key.consumeClick()) {
 			if (Builder.INSTANCE.isActive()) {
 				Builder.INSTANCE.stop("Gestoppt – du hast wieder die Kontrolle. Mit B → \"Bauen starten\" geht es weiter.");
